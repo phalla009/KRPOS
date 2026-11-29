@@ -21,6 +21,7 @@ use App\Http\Controllers\TypeController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\BackupController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\AiChatController;
 
 // Public auth routes
 Route::get('/', [LoginController::class, 'showLoginForm']);
@@ -108,6 +109,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/backup/download/{file}', [BackupController::class, 'download'])->name('backup.download');
     Route::delete('/backup/clear', [BackupController::class, 'clear'])->name('backup.clear');
     Route::delete('/backup/delete', [BackupController::class, 'deleteSelected'])->name('backup.delete');
+
+    // AI Assistant (needs permission slug "ai-chat")
+    Route::get('/ai', [AiChatController::class, 'index'])->name('ai.index');
+    Route::post('/ai/ask', [AiChatController::class, 'ask'])->middleware('throttle:20,1')->name('ai.ask');
+    Route::post('/ai/reset', [AiChatController::class, 'reset'])->name('ai.reset');
 
     // Shop
     Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');

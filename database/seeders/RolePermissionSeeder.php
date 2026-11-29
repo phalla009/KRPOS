@@ -27,6 +27,7 @@ class RolePermissionSeeder extends Seeder
             ['permission_name' => 'UserRoles', 'slug' => 'userroles'],
             ['permission_name' => 'Transactions', 'slug' => 'transactions'],
             ['permission_name' => 'BackupsDB', 'slug' => 'backupsdb'],
+            ['permission_name' => 'AI Chat', 'slug' => 'ai-chat'],
         ];
 
         foreach ($permissions as $perm) {
@@ -55,6 +56,7 @@ class RolePermissionSeeder extends Seeder
         }
 
         // Sync permissions for each role
+        // Admin gets every permission, including 'ai-chat'.
         Role::where('role_name', 'Admin')->first()->permissions()->sync(Permission::pluck('id'));
 
         Role::where('role_name', 'Staff')->first()->permissions()->sync(

@@ -326,6 +326,10 @@
                 <li><a href="{{ route('reports.index') }}"><span class="icon"><i class="fas fa-chart-line"></i></span> <span>Reports</span></a></li>
             @endif
 
+            @if(Auth::user()->hasPermission('ai-chat'))
+                <li><a href="{{ route('ai.index') }}"><span class="icon"><i class="fas fa-robot"></i></span> <span>AI Assistant</span></a></li>
+            @endif
+
             @if(Auth::user()->hasPermission('settings'))
                 <li class="menu-container">
                     <a href="javascript:void(0)" class="submenu-toggle">
