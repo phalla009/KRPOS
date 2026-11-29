@@ -4,11 +4,13 @@
 .env.*
 node_modules
 vendor
-nativephp
 storage/logs/*
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
-*.log
+tests
 .idea
 .vscode
+*.sql
+Dockerfile
+docker-compose*.yml
