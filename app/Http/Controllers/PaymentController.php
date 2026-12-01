@@ -2,36 +2,98 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Payment;
 use App\Models\Order;
+use App\Models\Payment;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
     /**
-     * Display a listing of completed orders with their payments.
+     * List completed invoices (POS + manual orders) with Cash / Bank method.
+     * With no filter applied, defaults to today's payments.
+     * Use ?all=1 to see every payment.
      */
     public function index(Request $request)
     {
-        // ✅ Base query: all completed orders with relations
-        $baseQuery = Order::with(['customer', 'product', 'payments'])
+        $query = Order::with(['customer', 'product', 'payments'])
             ->where('status', 'completed');
 
-        // ✅ Apply customer name search if provided
         if ($request->filled('customer_name')) {
-            $baseQuery->whereHas('customer', function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->customer_name . '%');
+            $query->whereHas('customer', fn ($q) =>
+                $q->where('name', 'like', '%' . $request->customer_name . '%'));
+        }
+
+        // Date range (on payment date) + method, applied to the same payment record
+        $dateFrom = $request->input('date_from');
+        $dateTo   = $request->input('date_to');
+        $method   = $request->input('method');
+
+        // If the range is entered backwards, swap it
+        if ($dateFrom && $dateTo && $dateFrom > $dateTo) {
+            [$dateFrom, $dateTo] = [$dateTo, $dateFrom];
+        }
+
+        // No filter applied → default to today's payments
+        $hasFilter = $request->hasAny(['customer_name', 'method', 'date_from', 'date_to', 'all']);
+
+        if (! $hasFilter) {
+            $dateFrom = $dateTo = now()->toDateString();
+        }
+
+        if ($dateFrom || $dateTo || $method) {
+            $query->whereHas('payments', function ($q) use ($dateFrom, $dateTo, $method) {
+                if ($dateFrom) {
+                    $q->whereDate('paid_at', '>=', $dateFrom);
+                }
+                if ($dateTo) {
+                    $q->whereDate('paid_at', '<=', $dateTo);
+                }
+                if ($method === 'cash') {
+                    $q->where('payment_method', 'cash');
+                } elseif ($method === 'bank') {
+                    $q->where('payment_method', '!=', 'cash');
+                }
             });
         }
 
-        $allCompleted = $baseQuery->latest('orders.created_at')->get();
+        $allCompleted = $query->latest('orders.created_at')->get();
 
-        // ✅ Split into: paid orders (has payment records) vs unpaid (no payment record yet)
-        //    This fixes orders showing "No Payment Record / No actions" unexpectedly
-        $orders       = $allCompleted->filter(fn($o) => $o->payments->isNotEmpty())->values();
-        $unpaidOrders = $allCompleted->filter(fn($o) => $o->payments->isEmpty())->values();
+        // One invoice = all POS lines sharing pos_ref, or one manual order
+        $invoices = $allCompleted
+            ->groupBy(fn ($o) => $o->pos_ref ?: 'single-' . $o->id)
+            ->map(function ($group) {
+                $first    = $group->first();
+                $payments = $group->flatMap->payments;
+                $paidAt   = $payments->min('paid_at') ?? $first->created_at;
 
-        return view('pages/payments.index', compact('orders', 'unpaidOrders'));
+                return (object) [
+                    'ref'         => $first->pos_ref ?: $first->order_number,
+                    'source'      => $first->pos_ref ? 'POS' : 'Order',
+                    'date'        => $paidAt ? Carbon::parse($paidAt) : null,
+                    'customer'    => $first->customer->name ?? 'Walk-in',
+                    'items'       => $group->map(fn ($o) => ($o->product->name ?? 'Item') . ' x' . $o->quantity),
+                    'paid_total'  => $payments->sum('amount'),
+                    'method'      => $this->methodLabel($payments->first()->payment_method ?? $first->payment_method),
+                    'has_payment' => $payments->isNotEmpty(),
+                ];
+            })
+            ->values();
+
+        $paidInvoices = $invoices->filter(fn ($i) => $i->has_payment)->values();
+
+        $cashTotal = $paidInvoices->where('method', 'Cash')->sum('paid_total');
+        $bankTotal = $paidInvoices->where('method', 'Bank')->sum('paid_total');
+
+        return view('pages/payments.index', compact(
+            'paidInvoices', 'cashTotal', 'bankTotal', 'dateFrom', 'dateTo'
+        ));
+    }
+
+    /** cash => "Cash", everything else (khqr, aba, ...) => "Bank" */
+    private function methodLabel(?string $method): string
+    {
+        return strtolower((string) $method) === 'cash' ? 'Cash' : 'Bank';
     }
 
     /**
@@ -55,7 +117,6 @@ class PaymentController extends Controller
 
         $order = Order::findOrFail($validated['order_id']);
 
-        // ✅ Column is 'amount' — confirmed by Blade view using payments->sum('amount')
         Payment::create([
             'order_id'       => $order->id,
             'amount'         => $validated['amount'],
@@ -97,7 +158,6 @@ class PaymentController extends Controller
             'payment_method' => 'required|string',
         ]);
 
-        // ✅ Column is 'amount'
         $payment->update([
             'amount'         => $validated['amount'],
             'payment_method' => $validated['payment_method'],

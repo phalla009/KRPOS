@@ -302,7 +302,7 @@
 
 {{--            @if(Auth::user()->hasPermission('orders'))--}}
 {{--                <li><a href="{{ route('orders.index') }}"><span class="icon"><i class="fas fa-shopping-cart"></i></span> <span>Orders</span></a></li>--}}
-{{--            @endif--}}
+{{--            @endif--}}  
                 @if(Auth::user()->hasPermission('orders'))
                     <li>
                         <a href="{{ route('orders.index') }}">
@@ -314,6 +314,9 @@
                         </a>
                     </li>
                 @endif
+            @if(Auth::user()->hasPermission('payments'))
+                <li><a href="{{ route('payments.index') }}"><span class="icon"><i class="fas fa-credit-card"></i></span> <span>Payments</span></a></li>
+            @endif
             @if(Auth::user()->hasPermission('inventory'))
                 <li><a href="{{ route('inventory-items.index') }}"><span class="icon"><i class="fas fa-boxes"></i></span> <span>Inventory</span></a></li>
             @endif
