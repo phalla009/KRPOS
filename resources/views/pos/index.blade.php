@@ -14,9 +14,13 @@
     <style>
 
         :root {
-            /* Primary */
-            --c-primary:        #111;
+            /* Primary (indigo theme: buttons, active tabs, badges) */
+            --c-primary:        #4f46e5;
+            --c-primary-hover:  #4338ca;
             --c-on-primary:     #fff;
+
+            /* Ink (dark text: product names, totals) */
+            --c-ink:            #111827;
 
             /* Price / money */
             --c-price:          #ff0000;
@@ -88,7 +92,7 @@
             --c-surface-alt:    #f9fafb;
             --c-surface-hover:  #fafafa;
             --c-img-bg:         #f7f7f7;
-            --c-scroll-stripe:  #fff1ed;
+            --c-scroll-stripe:  #eef2ff;
 
             /* Overlays / shadows */
             --c-overlay:        rgba(0,0,0,0.4);
@@ -127,8 +131,8 @@
         /* ── SEARCH ── */
         .pos-search-wrap { position: relative; margin-bottom: 16px; }
         .pos-search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--c-brand); font-size: 14px; pointer-events: none; }
-        .pos-search-wrap input { width: 100%; padding: 10px 14px 10px 38px; border: 1px solid var(--c-border); border-radius: 24px; font-size: 14px; outline: none; transition: border-color 0.2s; font-family: 'DM Sans', sans-serif; }
-        .pos-search-wrap input:focus { border-color: var(--c-primary); }
+        .pos-search-wrap input { width: 100%; padding: 10px 14px 10px 38px; border: 1px solid var(--c-border); border-radius: 24px; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; font-family: 'DM Sans', sans-serif; }
+        .pos-search-wrap input:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
 
         /* ── CATEGORY BUTTONS ── */
         .cat-btn { padding: 8px 16px; border: 1px solid var(--c-border); border-radius: 24px; font-size: 13px; font-family: 'DM Sans', sans-serif; background: var(--c-surface); color: var(--c-text-2); cursor: pointer; transition: all 0.15s; white-space: nowrap; font-weight: 500; }
@@ -147,7 +151,7 @@
         /* ── PRODUCT CARD ── */
         .product-card { position: relative; border: 1px solid var(--c-border-soft); border-radius: 12px; cursor: pointer; background: var(--c-surface); overflow: hidden; transition: border-color 0.2s, box-shadow 0.25s, transform 0.2s; display: flex; flex-direction: column; animation: cardFadeUp 0.3s ease both; }
         .product-card::after { content: ''; position: absolute; inset: 0; border-radius: 12px; background: rgba(0,0,0,0); transition: background 0.2s; pointer-events: none; }
-        .product-card:hover { border-color: var(--c-primary); box-shadow: 0 12px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+        .product-card:hover { border-color: var(--c-primary); box-shadow: 0 12px 24px rgba(79, 70, 229, 0.12); transform: translateY(-3px); }
         .product-card:active { transform: translateY(0px) scale(0.98); }
         .product-card.out-of-stock { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
 
@@ -159,7 +163,7 @@
         .product-card:hover .product-card-add-badge { opacity: 1; transform: scale(1); }
 
         .product-card-body { padding: 10px 11px 12px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-        .product-card-name { font-size: 12.5px; font-weight: 600; color: var(--c-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; line-height: 1.3; }
+        .product-card-name { font-size: 12.5px; font-weight: 600; color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; line-height: 1.3; }
         .product-card-brand { font-size: 10.5px; color: var(--c-brand); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 6px; }
         .product-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
         .product-card-stock.out { color: var(--c-on-primary); background: var(--c-danger); font-weight: 700; }
@@ -202,7 +206,7 @@
         .cart-item-thumb { width: 42px; height: 42px; border-radius: 8px; object-fit: contain; background: var(--c-line); flex-shrink: 0; border: 1px solid var(--c-border-soft); padding: 4px; }
         .cart-item-thumb-placeholder { width: 42px; height: 42px; border-radius: 8px; background: var(--c-img-bg); border: 1px solid var(--c-border-soft); display: flex; align-items: center; justify-content: center; color: var(--c-icon-ph); font-size: 14px; flex-shrink: 0; }
         .cart-item-info { flex: 1; min-width: 0; }
-        .cart-item-name { font-size: 12.5px; font-weight: 600; color: var(--c-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; line-height: 1.3; }
+        .cart-item-name { font-size: 12.5px; font-weight: 600; color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; line-height: 1.3; }
         .cart-item-price { font-size: 11px; color: var(--c-price-soft); font-weight: 400; margin-top: 1px; }
         .cart-item-category { display: inline-block; font-size: 10px; font-weight: 500; color: var(--c-accent); background: var(--c-accent-bg); padding: 1px 7px; border-radius: 20px; letter-spacing: 0.02em; text-transform: uppercase; margin-top: 2px; }
         .cart-item-qty { display: flex; align-items: center; gap: 4px; }
@@ -229,16 +233,16 @@
         .cash-input-label { font-size: 11px; font-weight: 600; color: var(--c-cash-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: block; }
         .cash-input-prefix { position: relative; }
         .cash-input-prefix::before { content: '$'; position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--c-muted); font-family: 'DM Mono', monospace; pointer-events: none; z-index: 1; }
-        .cash-input-field { width: 100%; padding: 9px 12px 9px 24px; border: 1.5px solid var(--c-cash-border-2); border-radius: 8px; font-size: 15px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--c-primary); outline: none; background: var(--c-surface); transition: border-color 0.2s; }
+        .cash-input-field { width: 100%; padding: 9px 12px 9px 24px; border: 1.5px solid var(--c-cash-border-2); border-radius: 8px; font-size: 15px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--c-ink); outline: none; background: var(--c-surface); transition: border-color 0.2s; }
         .cash-input-field:focus { border-color: var(--c-cash); }
         .cash-change-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--c-cash-border); }
         .cash-change-label { font-size: 12px; color: var(--c-cash-dark); font-weight: 600; }
         .cash-change-val { font-size: 15px; font-weight: 700; color: var(--c-cash-dark); font-family: 'DM Mono', monospace; }
         .cash-change-val.insufficient { color: var(--c-danger); }
 
-        .btn-checkout { width: 100%; padding: 11px; background: var(--c-primary); color: var(--c-on-primary); border: none; border-radius: 24px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s, transform 0.15s, background 0.2s; font-family: 'DM Sans', sans-serif; letter-spacing: -0.01em; }
-        .btn-checkout:hover { opacity: 0.85; transform: translateY(-1px); }
-        .btn-checkout:disabled { background: var(--c-divider) !important; cursor: not-allowed; transform: none; opacity: 1; }
+        .btn-checkout { width: 100%; padding: 11px; background: var(--c-primary); color: var(--c-on-primary); border: none; border-radius: 24px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s, transform 0.15s, background 0.2s, box-shadow 0.2s; font-family: 'DM Sans', sans-serif; letter-spacing: -0.01em; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+        .btn-checkout:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-checkout:disabled { background: var(--c-divider) !important; cursor: not-allowed; transform: none; opacity: 1; box-shadow: none; }
 
         .btn-clear-cart { width: 100%; padding: 8px; background: var(--c-surface); color: var(--c-danger); border: 1px solid var(--c-danger-border); border-radius: 24px; font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 7px; transition: background 0.15s; font-family: 'DM Sans', sans-serif; }
         .btn-clear-cart:hover { background: var(--c-danger-bg); }
@@ -317,7 +321,7 @@
         .cc-rows { text-align: left; background: var(--c-surface-alt); border: 1px solid var(--c-border-light); border-radius: 12px; padding: 12px 14px; margin: 0 0 20px; }
         .cc-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--c-muted); padding: 5px 0; }
         .cc-row span:last-child { font-weight: 600; color: var(--c-text); font-family: 'DM Mono', monospace; }
-        .cc-row.total { margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--c-divider); font-size: 15px; font-weight: 700; color: var(--c-primary); }
+        .cc-row.total { margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--c-divider); font-size: 15px; font-weight: 700; color: var(--c-ink); }
         .cc-row.total span:last-child { font-size: 22px; color: var(--c-price); }
         .cc-row.change span:last-child { color: var(--c-cash-dark); }
         .cc-row.change.insufficient span:last-child { color: var(--c-danger); }
@@ -325,6 +329,7 @@
         .customer-pick label { font-size: 11px; font-weight: 600; color: var(--c-faint); text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
         .customer-pick select { width: 100%; padding: 9px 12px; border: 1px solid var(--c-border); border-radius: 24px; font-size: 13px; font-family: 'DM Sans', sans-serif; background: var(--c-surface); color: var(--c-text); outline: none; }
         .customer-pick select:focus { border-color: var(--c-primary); }
+        .customer-pick input:focus { border-color: var(--c-primary) !important; outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
         /* ── TOAST ── */
         .toast {
             position: fixed; top: calc(var(--h-height, 64px) + 8px); right: 28px;
@@ -377,7 +382,7 @@
         .khqr-title    { font-size: 15px; font-weight: 700; color: var(--c-text); line-height: 1.2; }
         .khqr-subtitle { font-size: 11px; color: var(--c-faint); }
         .khqr-close { background: var(--c-line); border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 13px; color: var(--c-muted); display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
-        .khqr-close:hover { background: var(--c-border); color: var(--c-primary); }
+        .khqr-close:hover { background: var(--c-border); color: var(--c-ink); }
 
         .khqr-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; overflow: hidden; }
 
@@ -392,7 +397,7 @@
         .khqr-thumb    { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--c-border-soft); background: var(--c-surface-alt); }
         .khqr-thumb-ph { width: 40px; height: 40px; border-radius: 8px; background: var(--c-surface-alt); border: 1px solid var(--c-border-soft); display: flex; align-items: center; justify-content: center; color: var(--c-divider); font-size: 14px; flex-shrink: 0; }
         .khqr-item-info { flex: 1; min-width: 0; }
-        .khqr-item-name { font-size: 12.5px; font-weight: 600; color: var(--c-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .khqr-item-name { font-size: 12.5px; font-weight: 600; color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .khqr-item-meta { font-size: 11px; color: var(--c-price-meta); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .khqr-disc        { background: var(--c-danger-bg); color: var(--c-danger); font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 20px; }
         .khqr-sugar-badge { background: var(--c-accent-bg); color: var(--c-accent); font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 20px; }
@@ -400,12 +405,12 @@
 
         .khqr-totals { border-top: 1px solid var(--c-border-light); padding-top: 12px; }
         .khqr-total-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--c-muted); margin-bottom: 5px; }
-        .khqr-total-row.grand { font-size: 15px; font-weight: 700; color: var(--c-primary); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--c-border); }
+        .khqr-total-row.grand { font-size: 15px; font-weight: 700; color: var(--c-ink); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--c-border); }
         .khqr-total-row.disc  { color: var(--c-success); }
 
         .khqr-pay-chip { margin-top: 14px; background: var(--c-khqr-bg); border: 1px solid var(--c-khqr-border); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
         .khqr-pay-icon { width: 28px; height: 28px; border-radius: 6px; background: var(--c-khqr); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .khqr-pay-name { font-size: 12.5px; font-weight: 600; color: var(--c-primary); }
+        .khqr-pay-name { font-size: 12.5px; font-weight: 600; color: var(--c-ink); }
         .khqr-pay-acc  { font-size: 10.5px; color: var(--c-faint); }
         .khqr-sel      { background: var(--c-success-bg); color: var(--c-cash-dark); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; margin-left: auto; }
 
@@ -413,7 +418,7 @@
 
         .khqr-amount-card { width: 100%; background: var(--c-surface-alt); border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border: 1px solid var(--c-border-light); }
         .khqr-amount-label { font-size: 12px; color: var(--c-muted); }
-        .khqr-amount-val   { font-size: 24px; font-weight: 700; color: var(--c-primary); font-family: 'DM Mono', monospace; letter-spacing: -0.03em; }
+        .khqr-amount-val   { font-size: 24px; font-weight: 700; color: var(--c-ink); font-family: 'DM Mono', monospace; letter-spacing: -0.03em; }
 
         .khqr-error { width: 100%; background: var(--c-danger-bg); border: 1px solid var(--c-danger-border); border-radius: 10px; padding: 10px 14px; font-size: 12px; color: var(--c-danger-text); display: none; align-items: center; gap: 8px; margin-bottom: 14px; }
         .khqr-error button { margin-left: auto; background: var(--c-danger); color: var(--c-on-primary); border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer; font-weight: 600; }
@@ -451,7 +456,7 @@
         .khqr-success { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; text-align: center; padding: 20px 0; }
         .khqr-success-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--c-success-bg); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
         .khqr-success-circle i { font-size: 28px; color: var(--c-cash); }
-        .khqr-success-title { font-size: 17px; font-weight: 700; color: var(--c-primary); }
+        .khqr-success-title { font-size: 17px; font-weight: 700; color: var(--c-ink); }
         .khqr-success-sub   { font-size: 13px; color: var(--c-muted); line-height: 1.6; }
 
         /* ════════════════════════════════════════
@@ -524,7 +529,7 @@
                 bottom: 20px;
                 right: 20px;
                 z-index: 9990;
-                background: var(--c-primary);
+                background: linear-gradient(135deg, var(--c-primary), #7c3aed);
                 color: var(--c-on-primary);
                 border: none;
                 border-radius: 50px;
@@ -535,10 +540,10 @@
                 cursor: pointer;
                 gap: 10px;
                 align-items: center;
-                box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+                box-shadow: 0 8px 28px rgba(79, 70, 229, 0.35);
                 transition: transform 0.2s, box-shadow 0.2s;
             }
-            .cart-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+            .cart-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(79, 70, 229, 0.45); }
             .cart-fab:active { transform: scale(0.97); }
             .cart-fab-count {
                 background: var(--c-danger);
@@ -796,13 +801,18 @@
                 <span class="atc-section-label">
                     <i class="fas fa-tint" style="font-size:9px;margin-right:4px;color:var(--c-faint);"></i>Sugar Level
                 </span>
-                <div class="atc-chip-row" id="sugarChips">
-                    <button class="atc-chip active-sugar" data-val="100%" onclick="selectSugar(this)">100%</button>
-                    <button class="atc-chip"              data-val="75%"  onclick="selectSugar(this)">75%</button>
-                    <button class="atc-chip"              data-val="50%"  onclick="selectSugar(this)">50%</button>
-                    <button class="atc-chip"              data-val="25%"  onclick="selectSugar(this)">25%</button>
-                    <button class="atc-chip"              data-val="0%"   onclick="selectSugar(this)">No Sugar 🚫</button>
-                </div>
+                <div style="margin-bottom:22px;">
+                    <div class="atc-chip-row" id="sugarChips">
+                            @foreach ($sugarLevels as $level)
+                                <button type="button"
+                                        class="atc-chip {{ $level === $defaultSugar ? 'active-sugar' : '' }}"
+                                        data-val="{{ $level }}"
+                                        onclick="selectSugar(this)">
+                                    {{ $level === '0%' ? 'No Sugar 🚫' : $level }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
             </div>
             <div class="remove-modal-actions">
                 <button class="btn-cancel-remove" onclick="closeAddToCartModal()">

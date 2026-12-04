@@ -26,12 +26,12 @@
         /* Active menu item */
         .sidebar-menu a { border-left: 4px solid transparent; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
         .sidebar-menu a.active {
-            background: rgba(255, 90, 5, 0.15);
-            border-left-color: #ff5a05;
-            color: #ff5a05;
+            background: rgba(99, 102, 241, 0.18);
+            border-left-color: #6366f1;
+            color: #c7d2fe;
             font-weight: 600;
         }
-        .sidebar-menu a.active .icon i { color: #ff5a05; }
+        .sidebar-menu a.active .icon i { color: #a5b4fc; }
 
         /* Tighter vertical padding for top-level menu items */
         .sidebar-menu > li > a { padding-top: 10px; padding-bottom: 10px; }

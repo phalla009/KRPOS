@@ -10,7 +10,14 @@
     @yield('headerBlock')
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --h-height: 64px; }
+        :root {
+            --h-height: 64px;
+
+            /* ===== Layout theme (indigo) ===== */
+            --tb-from:   #4f46e5;
+            --tb-to:     #7c3aed;
+            --tb-accent: #6366f1;
+        }
         body { background: #f3f4f6; font-family: sans-serif; }
 
         /* ══════════════════════════════════════
@@ -21,13 +28,13 @@
             top: 0;
             z-index: 1000;
             min-height: var(--h-height);
-            background: repeating-linear-gradient(-45deg, #6e432a, #593828, #6e432a 3px, #ff5a05 3px);
+            background: linear-gradient(135deg, var(--tb-from), var(--tb-to));
             padding: 12px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.25);
         }
 
         .pos-topbar-left {
@@ -49,9 +56,9 @@
             font-size: 14px;
             font-weight: 500;
             color: #ffffff;
-            background: rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.15);
             padding: 4px 10px;
-            border-radius: 4px;
+            border-radius: 6px;
             white-space: nowrap;
         }
         .pos-live-clock .clk-short { display: none; }
@@ -87,6 +94,13 @@
             white-space: nowrap;
             flex-shrink: 0;
         }
+        .pos-tb-btn.tb-ghost {
+            background: rgba(255, 255, 255, 0.18) !important;
+            border: 1px solid rgba(255, 255, 255, 0.45) !important;
+            color: #fff !important;
+            transition: background 0.2s;
+        }
+        .pos-tb-btn.tb-ghost:hover { background: rgba(255, 255, 255, 0.32) !important; }
 
         /* ── LOADING OVERLAY STYLES ── */
         #loading-overlay {
@@ -100,8 +114,8 @@
             z-index: 99999;
         }
         .spinner {
-            border: 6px solid #f3f3f3;
-            border-top: 6px solid #3498db;
+            border: 6px solid #eef2ff;
+            border-top: 6px solid var(--tb-accent);
             border-radius: 50%;
             width: 60px; height: 60px;
             animation: spin 1s linear infinite;
@@ -119,9 +133,9 @@
         }
 
         .stock-alert-btn {
-            background: #fff7ed;
-            border: 1px solid #fed7aa;
-            color: #9a3412;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 13px;
@@ -132,10 +146,10 @@
             gap: 8px;
             transition: background 0.2s;
         }
-        .stock-alert-btn:hover { background: #ffedd5; }
+        .stock-alert-btn:hover { background: #fef3c7; }
 
         .stock-badge-count {
-            background: #ea580c;
+            background: #f59e0b;
             color: white;
             padding: 1px 6px;
             border-radius: 10px;
@@ -171,16 +185,16 @@
 
         .stock-modal-header {
             padding: 14px 18px;
-            background: #fff7ed;
+            background: #fffbeb;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #fed7aa;
+            border-bottom: 1px solid #fcd34d;
         }
 
         .stock-modal-header h3 {
             font-size: 15px;
-            color: #9a3412;
+            color: #92400e;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -192,7 +206,7 @@
             border: none;
             font-size: 22px;
             font-weight: bold;
-            color: #9a3412;
+            color: #92400e;
             cursor: pointer;
         }
 
@@ -212,18 +226,18 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: #ffedd5;
-            border: 1px solid #fed7aa;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
             border-radius: 20px;
             padding: 4px 10px;
             font-size: 12px;
-            color: #7c2d12;
+            color: #78350f;
             font-weight: 500;
         }
 
         .stock-alert-chip .chip-stock {
             font-weight: 700;
-            color: #ea580c;
+            color: #d97706;
         }
 
         /* ── MODERN PLUS BUTTON STYLES (FIXED CENTERED) ── */
@@ -237,7 +251,7 @@
 
             position: relative !important;
 
-            background: linear-gradient(135deg, #1f2937, #111827) !important;
+            background: linear-gradient(135deg, var(--tb-from), var(--tb-to)) !important;
             color: #ffffff !important;
             border: none !important;
             border-radius: 50% !important;
@@ -250,7 +264,7 @@
             font-weight: 300 !important;
             line-height: 1 !important;
             cursor: pointer !important;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3) !important;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
 
             margin: 0 !important;
@@ -268,8 +282,8 @@
 
         .modern-plus-btn:hover {
             transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.35);
-            background: linear-gradient(135deg, #374151, #1f2937) !important;
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
         }
 
         .modern-plus-btn:active { transform: translateY(0) scale(0.95); }
@@ -372,12 +386,11 @@
                 {{ Auth::user()->name }}<span class="user-role"> — {{ Auth::user()->role->role_name ?? 'No Role' }}</span>
             </span>
         </div>
-        <a href="{{ route('shop.index') }}" class="btn btn-back pos-tb-btn" target="_blank" rel="noopener noreferrer"
-           aria-label="Menu"
-           style="background-color: #e63946; border-color: #e63946; color: #fff;">
+        <a href="{{ route('shop.index') }}" class="btn btn-back pos-tb-btn tb-ghost" target="_blank" rel="noopener noreferrer"
+           aria-label="Menu">
             <i class="fas fa-arrow-left"></i><span>Menu</span>
         </a>
-        <a href="{{ route('dashboard') }}" class="btn btn-back pos-back-btn pos-tb-btn" aria-label="Back">
+        <a href="{{ route('dashboard') }}" class="btn btn-back pos-back-btn pos-tb-btn tb-ghost" aria-label="Back">
             <i class="fas fa-chevron-left"></i><span>Back</span>
         </a>
     </div>
@@ -402,7 +415,7 @@
     <div id="stockAlertModal" class="stock-modal-overlay" style="display: none;">
         <div class="stock-modal-content">
             <div class="stock-modal-header">
-                <h3><i class="fas fa-triangle-exclamation" style="color: #ea580c;"></i> Low Stock Alert</h3>
+                <h3><i class="fas fa-triangle-exclamation" style="color: #f59e0b;"></i> Low Stock Alert</h3>
                 <button type="button" class="stock-modal-close" onclick="closeStockModal()">&times;</button>
             </div>
             <div class="stock-modal-body">

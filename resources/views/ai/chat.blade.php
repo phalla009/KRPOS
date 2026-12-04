@@ -5,16 +5,22 @@
 @section('headerBlock')
 <style>
     :root {
-        --ai-primary: #ff5a05;
-        --ai-primary-dark: #e04e00;
-        --ai-primary-soft: #fff3ec;
-        --ai-bg: #f5f6fa;
-        --ai-card: #ffffff;
-        --ai-border: #e8eaf0;
-        --ai-text: #1f2430;
-        --ai-muted: #8a90a2;
-    }
+            /* ===== Theme: change these to recolor the whole page ===== */
+            --ai-primary: #6366f1;          /* indigo */
+            --ai-primary-dark: #4f46e5;
+            --ai-accent: #8b5cf6;           /* violet (gradient end) */
+            --ai-accent-2: #a855f7;         /* purple (header gradient end) */
+            --ai-primary-soft: #eef2ff;
+            --ai-primary-border: #c7d2fe;
+            --ai-shadow: 99, 102, 241;      /* RGB of primary, used in shadows */
+            --ai-gradient: linear-gradient(135deg, var(--ai-primary), var(--ai-accent));
 
+            --ai-bg: #f8fafc;
+            --ai-card: #ffffff;
+            --ai-border: #e2e8f0;
+            --ai-text: #1e293b;
+            --ai-muted: #64748b;
+        }
     /* Shell: sidebar + chat */
     .ai-shell {
         position: relative; display: flex; max-width: 1180px; margin: 0px auto; height: calc(100vh - 40px);
@@ -41,9 +47,9 @@
     .ai-clear:hover { color: #d33; background: #fff0f0; }
     .ai-new {
         width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-        background: linear-gradient(135deg, var(--ai-primary), #ff7a2e); color: #fff; border: 0;
+        background: var(--ai-gradient); color: #fff; border: 0;
         border-radius: 24px; padding: 10px; cursor: pointer; font-size: 14px;
-        box-shadow: 0 3px 10px rgba(255, 90, 5, .28); transition: transform .15s;
+        box-shadow: 0 3px 10px rgba(var(--ai-shadow), .28); transition: transform .15s;
     }
     .ai-new:hover { transform: translateY(-1px); }
     .ai-new i { transition: transform .25s; }
@@ -82,7 +88,7 @@
     /* Header */
     .ai-head {
         display: flex; justify-content: space-between; align-items: center; gap: 10px;
-        background: linear-gradient(135deg, var(--ai-primary), #ff8a3d);
+        background: linear-gradient(135deg, var(--ai-primary), var(--ai-accent-2));
         color: #fff; padding: 14px 18px;
     }
     .ai-title { display: flex; align-items: center; gap: 12px; }
@@ -161,7 +167,7 @@
         flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center; font-size: 15px;
     }
-    .ai-row.bot .ai-avatar { background: var(--ai-primary-soft); color: var(--ai-primary); border: 1px solid #ffd9c2; }
+    .ai-row.bot .ai-avatar { background: var(--ai-primary-soft); color: var(--ai-primary); border: 1px solid var(--ai-primary-border); }
     .ai-row.user .ai-avatar { background: var(--ai-primary); color: #fff; }
 
     .ai-msg {
@@ -170,7 +176,7 @@
         box-shadow: 0 1px 3px rgba(20, 30, 60, .08);
     }
     .ai-msg.user {
-        background: linear-gradient(135deg, var(--ai-primary), #ff7a2e); color: #fff;
+        background: var(--ai-gradient); color: #fff;
         border-bottom-right-radius: 4px;
     }
     .ai-msg.bot {
@@ -181,6 +187,7 @@
     @keyframes aiShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
     .ai-msg ul { margin: 6px 0 0 18px; padding: 0; white-space: normal; }
     .ai-msg li { margin: 3px 0; }
+    .ai-msg.bot strong { color: var(--ai-primary-dark); }
 
     /* Typing indicator */
     .ai-typing { display: inline-flex; align-items: center; gap: 4px; color: var(--ai-muted); }
@@ -192,11 +199,12 @@
 
     /* Suggestion chips */
     .ai-chips {
-        display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px 18px;
         background: var(--ai-card); border-top: 1px solid var(--ai-border);
     }
     .ai-chips button {
-        background: var(--ai-card); border: 1px solid #ffd0b3; color: var(--ai-primary-dark);
+        min-width: 0; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        background: var(--ai-card); border: 1px solid var(--ai-primary-border); color: var(--ai-primary-dark);
         border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 13.5px;
         display: inline-flex; align-items: center; gap: 7px; transition: all .18s;
         animation: aiChipIn .4s ease both;
@@ -206,11 +214,13 @@
     .ai-chips button:nth-child(4) { animation-delay: .18s; }
     .ai-chips button:nth-child(5) { animation-delay: .24s; }
     .ai-chips button:nth-child(6) { animation-delay: .30s; }
+    .ai-chips button:nth-child(7) { animation-delay: .36s; }
+    .ai-chips button:nth-child(8) { animation-delay: .42s; }
     @keyframes aiChipIn { from { opacity: 0; transform: translateY(10px) scale(.95); } to { opacity: 1; transform: none; } }
     .ai-chips button i { color: var(--ai-primary); font-size: 13px; transition: transform .2s; }
     .ai-chips button:hover {
         background: var(--ai-primary); color: #fff; border-color: var(--ai-primary);
-        transform: translateY(-1px); box-shadow: 0 3px 8px rgba(255, 90, 5, .3);
+        transform: translateY(-1px); box-shadow: 0 3px 8px rgba(var(--ai-shadow), .3);
     }
     .ai-chips button:hover i { color: #fff; transform: scale(1.25) rotate(-8deg); }
 
@@ -226,15 +236,15 @@
         width: 100%; padding: 13px 16px 13px 42px; border: 1px solid #d9dce6; border-radius: 999px;
         font-size: 15px; outline: none; background: #fafbfd; transition: all .2s;
     }
-    .ai-form input:focus { border-color: var(--ai-primary); background: #fff; box-shadow: 0 0 0 3px rgba(255, 90, 5, .15); }
+    .ai-form input:focus { border-color: var(--ai-primary); background: #fff; box-shadow: 0 0 0 3px rgba(var(--ai-shadow), .15); }
     .ai-form button {
         padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
-        background: linear-gradient(135deg, var(--ai-primary), #ff7a2e); color: #fff; font-size: 15px;
+        background: var(--ai-gradient); color: #fff; font-size: 15px;
         display: inline-flex; align-items: center; gap: 8px; transition: all .2s;
-        box-shadow: 0 3px 10px rgba(255, 90, 5, .3);
+        box-shadow: 0 3px 10px rgba(var(--ai-shadow), .3);
     }
     .ai-form button i { transition: transform .25s; }
-    .ai-form button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(255, 90, 5, .4); }
+    .ai-form button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(var(--ai-shadow), .4); }
     .ai-form button:hover:not(:disabled) i { transform: translate(3px, -3px) rotate(8deg); }
     .ai-form button:disabled { opacity: .55; cursor: wait; }
 
@@ -254,6 +264,7 @@
         .ai-shell.open .ai-backdrop { display: block; position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 4; }
         .ai-toggle { display: inline-flex !important; }
         .ai-msg { max-width: 88%; }
+        .ai-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ai-form button span, .ai-head #aiReset span { display: none; }
     }
 
@@ -301,12 +312,14 @@
         <div class="ai-log" id="aiLog"></div>
 
         <div class="ai-chips" id="aiChips">
-            <button type="button"><i class="fas fa-calendar-day"></i>ម្សិលមិញលក់បានប៉ុន្មាន?</button>
-            <button type="button"><i class="fas fa-trophy"></i>មឺនុយអ្វីលក់ដាច់ជាងគេក្នុងខែនេះ?</button>
-            <button type="button"><i class="fas fa-chart-line"></i>សប្តាហ៍នេះធៀបនឹងសប្តាហ៍មុនយ៉ាងម៉េច?</button>
-            <button type="button"><i class="fas fa-clock"></i>ម៉ោងប៉ុន្មានលក់ដាច់ជាងគេ?</button>
-            <button type="button"><i class="fas fa-boxes-stacked"></i>មានអ្វីជិតអស់ស្តុកទេ?</button>
-            <button type="button"><i class="fas fa-qrcode"></i>KHQR ឬ Cash ច្រើនជាងក្នុងខែនេះ?</button>
+            <button type="button" data-q="ថ្ងៃនេះលក់បានប៉ុន្មាន?" title="ថ្ងៃនេះលក់បានប៉ុន្មាន?"><i class="fas fa-sun"></i>លក់ថ្ងៃនេះ</button>
+            <button type="button" data-q="ម្សិលមិញលក់បានប៉ុន្មាន?" title="ម្សិលមិញលក់បានប៉ុន្មាន?"><i class="fas fa-calendar-day"></i>លក់ម្សិលមិញ</button>
+            <button type="button" data-q="មឺនុយអ្វីលក់ដាច់ជាងគេក្នុងខែនេះ?" title="មឺនុយអ្វីលក់ដាច់ជាងគេក្នុងខែនេះ?"><i class="fas fa-trophy"></i>មឺនុយលក់ដាច់</button>
+            <button type="button" data-q="សប្តាហ៍នេះធៀបនឹងសប្តាហ៍មុនយ៉ាងម៉េច?" title="សប្តាហ៍នេះធៀបនឹងសប្តាហ៍មុនយ៉ាងម៉េច?"><i class="fas fa-chart-line"></i>ធៀបសប្តាហ៍</button>
+            <button type="button" data-q="ម៉ោងប៉ុន្មានលក់ដាច់ជាងគេ?" title="ម៉ោងប៉ុន្មានលក់ដាច់ជាងគេ?"><i class="fas fa-clock"></i>ម៉ោងលក់ដាច់</button>
+            <button type="button" data-q="មានអ្វីជិតអស់ស្តុកទេ?" title="មានអ្វីជិតអស់ស្តុកទេ?"><i class="fas fa-boxes-stacked"></i>ជិតអស់ស្តុក</button>
+            <button type="button" data-q="KHQR ឬ Cash ច្រើនជាងក្នុងខែនេះ?" title="KHQR ឬ Cash ច្រើនជាងក្នុងខែនេះ?"><i class="fas fa-qrcode"></i>KHQR / Cash</button>
+            <button type="button" data-q="មឺនុយអ្វីលក់មិនសូវដាច់ក្នុងខែនេះ?" title="មឺនុយអ្វីលក់មិនសូវដាច់ក្នុងខែនេះ?"><i class="fas fa-arrow-trend-down"></i>មឺនុយលក់យឺត</button>
         </div>
 
         <form class="ai-form" id="aiForm" autocomplete="off">
@@ -523,7 +536,7 @@
 
     document.getElementById('aiChips').addEventListener('click', e => {
         const btn = e.target.closest('button');
-        if (btn) ask(btn.textContent.trim());
+        if (btn) ask(btn.dataset.q || btn.textContent.trim());
     });
 
     document.getElementById('aiReset').addEventListener('click', () => startNew('បានចាប់ផ្តើមសន្ទនាថ្មី។'));

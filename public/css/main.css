@@ -2,57 +2,55 @@
    THEME COLORS (Brown palette)
 ============================================= */
 :root {
-    /* Browns */
-    --brown-900: #36241a; /* darkest */
-    --brown-700: #4a3326; /* main / sidebar */
-    --brown-650: #5a3d2d; /* button stripe */
-    --brown-600: #543a2b; /* stripe light */
-    --brown-500: #6e432a; /* hover */
-    --brown-text: #5c4636; /* muted text / labels */
-    --ink: #2b1b12; /* text on caramel */
+    /* Slate (replaces browns) */
+    --brown-900: #0f172a; /* darkest */
+    --brown-700: #1e293b; /* main / sidebar */
+    --brown-650: #273449; /* button stripe */
+    --brown-600: #334155; /* stripe light */
+    --brown-500: #4f46e5; /* hover */
+    --brown-text: #64748b; /* muted text / labels */
+    --ink: #ffffff; /* text on accent */
 
-    /* Caramel accents */
-    --caramel: #c8955a; /* accent / active */
-    --caramel-d: #a8763f; /* accent dark */
-    --caramel-dd: #8a5a34; /* accent darkest */
+    /* Indigo accents (replaces caramel) */
+    --caramel: #6366f1;
+    --caramel-d: #4f46e5;
+    --caramel-dd: #4338ca;
 
-    /* Creams / backgrounds */
-    --cream: #fbf3ea; /* light bg */
-    --cream-page: #f7f0e8; /* page bg */
-    --cream-soft: #fffaf6;
-    --cream-field: #fcf7f1;
-    --cream-th: #f1e3d3;
+    /* Backgrounds */
+    --cream: #f1f5f9;
+    --cream-page: #f8fafc;
+    --cream-soft: #ffffff;
+    --cream-field: #f8fafc;
+    --cream-th: #e2e8f0;
 
     /* Borders */
-    --border: #e0d2c3;
-    --border-input: #e6d9cb;
-    --border-row: #f0e6da;
-    --border-box: #eadfd2;
-    --border-modal: #f3e9de;
-    --border-disabled: #efe5da;
-    --text-disabled: #bfae9f;
+    --border: #e2e8f0;
+    --border-input: #cbd5e1;
+    --border-row: #f1f5f9;
+    --border-box: #e2e8f0;
+    --border-modal: #e2e8f0;
+    --border-disabled: #e2e8f0;
+    --text-disabled: #94a3b8;
 
     /* Status colors */
-    --green: #3d6c3d;
-    --green-d: #2e652e;
-    --green-light: #5fb35f;
-    --green-bg: #d9ead3;
-    --red: #cc2309;
-    --red-d: #a21904;
-    --red-bg: #f6d5cf;
-    --red-text: #7a1d12;
-    --danger: #b3261e;
-    --danger-d: #8f1d17;
-    --teal: #3f7f86;
-    --teal-d: #2f656b;
-    --gold: #b8860b;
+    --green: #16a34a;
+    --green-d: #15803d;
+    --green-light: #4ade80;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-d: #b91c1c;
+    --red-bg: #fee2e2;
+    --red-text: #991b1b;
+    --danger: #e11d48;
+    --danger-d: #be123c;
+    --teal: #0891b2;
+    --teal-d: #0e7490;
+    --gold: #d97706;
 
-    /* Neutrals */
     --white: #ffffff;
     --whitesmoke: whitesmoke;
 
-    /* Shadows / overlays */
-    --shadow-brown: 0 2px 10px rgba(74, 51, 38, 0.12);
+    --shadow-brown: 0 2px 10px rgba(15, 23, 42, 0.08);
 }
 
 /* =============================================
@@ -514,6 +512,7 @@ a {
         var(--brown-600) 4px
     );
     border-radius: 10px;
+    border-left: 5px solid var(--caramel-dd);
     padding: 1.25rem 1rem;
     text-align: center;
     box-shadow:
@@ -869,22 +868,28 @@ label {
     box-sizing: border-box;
     padding: 12px 40px 12px 16px;
     font: inherit;
-    color: #222;
+    color: #1e293b;
     background: #fff;
-    border: 2px solid var(--border-input);
+    border: 2px solid #cbd5e1;
     border-radius: 8px;
-    transition: border-color 0.15s;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
 }
 .cs-input::placeholder {
-    color: #888;
+    color: #94a3b8;
+}
+.cs-input:hover {
+    border-color: #a5b4fc;
 }
 .cs-input:focus,
 .cs.open .cs-input {
     outline: none;
-    border-color: #a67c52;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
-/* ព្រួញ (input មិនអាចមាន ::after បានទេ ដូច្នេះដាក់លើ wrapper) */
+/* Arrow */
 .cs::after {
     content: "";
     position: absolute;
@@ -892,8 +897,8 @@ label {
     top: 24px;
     width: 8px;
     height: 8px;
-    border-right: 2px solid #a67c52;
-    border-bottom: 2px solid #a67c52;
+    border-right: 2px solid #6366f1;
+    border-bottom: 2px solid #6366f1;
     transform: translateY(-70%) rotate(45deg);
     transition: transform 0.2s;
     pointer-events: none;
@@ -914,9 +919,9 @@ label {
     padding: 6px;
     list-style: none;
     background: #fff;
-    border: 1px solid #e6d9c8;
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
     z-index: 1000;
     display: none;
 }
@@ -927,27 +932,26 @@ label {
     padding: 10px 12px;
     border-radius: 7px;
     cursor: pointer;
-    color: #333;
+    color: #334155;
 }
 .cs-list li.placeholder {
-    color: #999;
+    color: #94a3b8;
 }
 .cs-list li:hover,
 .cs-list li.active {
-    background: #f6ece0;
+    background: #eef2ff;
+    color: #4338ca;
 }
 .cs-list li.selected {
-    background: #a67c52;
+    background: #6366f1;
     color: #fff;
-}
-.cs-list li.hidden {
-    display: none;
 }
 .cs-empty {
     padding: 10px 12px;
-    color: #999;
+    color: #94a3b8;
     display: none;
 }
+
 /* Badges */
 .status-active {
     background-color: var(--green);

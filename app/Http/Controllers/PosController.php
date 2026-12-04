@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\Log;
 class PosController extends Controller
 {
     /** Allowed sugar levels (whitelist) */
-    private const SUGAR_LEVELS = ['0%', '25%', '50%', '75%', '100%'];
+    private const SUGAR_LEVELS = ['0%', '30%', '50%', '70%', '100%'];
+    private const DEFAULT_SUGAR = '100%';
 
     /* ─────────────────────────────────────────────
        POS SCREEN
@@ -30,7 +31,10 @@ class PosController extends Controller
 
         $customers = Customer::orderBy('name')->get(['id', 'name', 'phone', 'status']);
 
-        return view('pos.index', compact('products', 'customers'));
+        $sugarLevels  = array_reverse(self::SUGAR_LEVELS); // 100% first
+        $defaultSugar = self::DEFAULT_SUGAR;
+
+        return view('pos.index', compact('products', 'customers', 'sugarLevels', 'defaultSugar'));
     }
 
     /* ─────────────────────────────────────────────
@@ -107,9 +111,9 @@ class PosController extends Controller
                     }
 
                     // whitelist sugar
-                    $sugar = (string) ($row['sugar'] ?? '100%');
+                    $sugar = (string) ($row['sugar'] ?? self::DEFAULT_SUGAR);
                     if (!in_array($sugar, self::SUGAR_LEVELS, true)) {
-                        $sugar = '100%';
+                        $sugar = self::DEFAULT_SUGAR;
                     }
 
                     $lineTotal   = $this->applyDiscount((float) $product->price * $qty, $discount);

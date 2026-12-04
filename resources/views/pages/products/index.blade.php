@@ -14,32 +14,36 @@
     <style>
         /* Page-specific colors (shared palette lives in main.css :root) */
         :root {
-            --sand: #f6ede2;
-            --sand-hover: #efe1d1;
-            --sand-border: #d4bfa8;
-            --sand-icon: #a8896b;
-            --sand-search: #b39b85;
-            --brown-muted: #7a6554;
-            --brown-close: #6e5543;
+            --sand: #f1f5f9;
+            --sand-hover: #e2e8f0;
+            --sand-border: #cbd5e1;
+            --sand-icon: #94a3b8;
+            --sand-search: #94a3b8;
+            --brown-muted: #64748b;
+            --brown-close: #475569;
 
-            --error-bg: #fdecea;
-            --error-border: #f5c2c0;
-            --error-text: #a12622;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #b91c1c;
 
-            --bulk-bg: #fff5f2;
-            --bulk-border: #ecc9bd;
-            --red-disabled: #e3a89f;
-            --red-soft-bg: #fff1ed;
-            --red-soft-border: #f3d2c7;
+            --bulk-bg: #fef2f2;
+            --bulk-border: #fecaca;
+            --red-disabled: #fca5a5;
+            --red-soft-bg: #fef2f2;
+            --red-soft-border: #fecaca;
             --red-close-bg: #fee2e2;
 
-            --terracotta: #a0522d;
-            --terracotta-d: #8a4524;
-            --terracotta-edge: #c8795a;
-            --caramel-btn: #b8824a;
-            --caramel-edge: #e0b27a;
+            /* Export = sky blue */
+            --terracotta: #0284c7;
+            --terracotta-d: #0369a1;
+            --terracotta-edge: #7dd3fc;
 
-            --price-green: #2e7d32;
+            /* Import = teal */
+            --caramel-btn: #0d9488;
+            --caramel-btn-d: #0f766e;
+            --caramel-edge: #5eead4;
+
+            --price-green: #16a34a;
             --excel-green: #217346;
         }
 
@@ -136,7 +140,7 @@
         }
 
         /* Export = terracotta */
-        .btn.btn-secondary-export {
+        .btn.btn-secondary-export ,.btn-secondary-import {
             color: var(--white);
             transition: all 0.2s ease;
             border: none !important;
@@ -150,13 +154,9 @@
                 var(--terracotta-d) 3px
             );
         }
-        .btn-secondary-export:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(138, 69, 36, 0.4);
-        }
-
+   
         /* Import = caramel */
-        .btn-secondary-import {
+        /* .btn-secondary-import {
             color: var(--white);
             transition: all 0.2s ease;
             border: none !important;
@@ -169,11 +169,22 @@
                 var(--caramel-btn) 3px,
                 var(--caramel-d) 3px
             );
+        } */
+       /* Export hover */
+        .btn.btn-secondary-export:hover,.btn-secondary-import:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.4);
+            border-left-color: #38bdf8 !important;
+            border-right-color: #38bdf8 !important;
+            background: repeating-linear-gradient(
+                -45deg,
+                #0369a1,
+                #075985,
+                #0369a1 3px,
+                #075985 3px
+            );
         }
-        .btn-secondary-import:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 14px rgba(168, 118, 63, 0.4);
-        }
+
 
         .import-errors ul {
             margin: 8px 0 0 18px;

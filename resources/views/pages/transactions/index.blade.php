@@ -9,94 +9,68 @@
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <script src="{{ URL::asset('js/main.js') }}" defer></script>
     <style>
+        :root {
+            --ai-primary: #6366f1;
+            --ai-primary-dark: #4f46e5;
+            --ai-border: #e2e8f0;
+            --ai-card: #ffffff;
+            --ai-text: #1e293b;
+            --ai-muted: #64748b;
+        }
+
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .stat-card { cursor: grab !important; user-select: none; word-break: break-word; }
         .stat-card:active { cursor: grabbing !important; }
         .sortable-ghost { opacity: 0.3; background: #f0f0f0; border: 2px dashed #030304; }
         .sortable-drag { background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
 
+        /* Filter row */
+        .filter-search-wrap { display: flex; gap: 12px; margin: 20px 0; align-items: center; flex-wrap: wrap; }
+        .filter-search-wrap input[type="date"] {
+            padding: 9px 14px;
+            border: 1px solid var(--ai-border, #e8eaf0);
+            border-radius: 24px;
+            font-size: 15px;
+            background: var(--ai-card, #fff);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .filter-search-wrap .btn { padding: 10px 18px; font-size: 14px; border-radius: 24px; }
+        .filter-search-wrap .btn.btn-primary {
+            background: var(--ai-primary);
+            border-color: var(--ai-primary);
+            color: #fff;
+        }
+        .filter-search-wrap .btn.btn-primary:hover {
+            background: var(--ai-primary-dark);
+            border-color: var(--ai-primary-dark);
+        }
+
+        /* Filter bar (type dropdown) */
         .filter-bar {
-            display: flex; flex-wrap: wrap; gap: 10px;
-            margin: 16px 0 12px 0; align-items: center;
+            border-radius: 24px;
+            overflow: visible;
         }
-        .filter-bar input, .filter-bar select {
-            padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 24px;
-            font-size: 14px; background: #fff;
-        }
-        .filter-bar input[type="text"] { min-width: 220px; }
 
-        /* ===== Type dropdown (js-select) ===== */
-        .filter-bar .type-filter-wrap {
-            width: 210px;
-            max-width: 100%;
+        /* Native select */
+        .filter-bar select,
+        .filter-bar .js-select {
+            border-radius: 24px !important;
+            padding: 10px 18px;
+            border: 1px solid var(--ai-border, #e8eaf0);
+            background: var(--ai-card, #fff);
+            font-size: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            outline-color: var(--ai-primary);
         }
-        .filter-bar .type-filter-wrap > *,
-        .filter-bar .type-filter-wrap select,
-        .filter-bar .type-filter-wrap [class*="select"],
-        .filter-bar .type-filter-wrap [class*="dropdown"] {
-            width: 100% !important;
-            min-width: 0 !important;
-            box-sizing: border-box;
-        }
-        /* Fully rounded box (pill shape) */
-        .filter-bar .type-filter-wrap > *,
-        .filter-bar .type-filter-wrap select,
-        .filter-bar .type-filter-wrap [class*="select"],
-        .filter-bar .type-filter-wrap [class*="dropdown"],
-        .filter-bar .type-filter-wrap [class*="trigger"],
-      
-        /* Keep text away from the rounded edge */
-        .filter-bar .type-filter-wrap [class*="trigger"],
-        .filter-bar .type-filter-wrap button,
-        .filter-bar .type-filter-wrap [class*="select"] {
+
+        /* Custom dropdown, if js-select gets converted into one by main.js */
+        .filter-bar [class*="select"],
+        .filter-bar [class*="dropdown"] > [class*="trigger"],
+        .filter-bar [class*="dropdown"] > button,
+        .filter-bar [class*="dropdown"] > div:first-child,
+        .filter-bar .cs-input {
+            border-radius: 24px !important;
             padding-left: 18px;
-        }
-        /* Opened options list */
-        .filter-bar .type-filter-wrap [class*="menu"],
-        .filter-bar .type-filter-wrap [class*="options"],
-        .filter-bar .type-filter-wrap ul {
-            border-radius: 16px !important;
-            overflow: hidden;
-        }
-        .filter-bar .type-filter-wrap [class*="option"],
-        .filter-bar .type-filter-wrap li {
-            white-space: nowrap;
-        }
-
-        /* Keep padding inside the 200px box so it can't overflow */
-        .filter-bar .type-filter-wrap,
-        .filter-bar .type-filter-wrap * {
-            box-sizing: border-box !important;
-        }
-
-        /* Guarantee a gap before the date inputs */
-        .filter-bar .type-filter-wrap {
-            flex: 0 0 200px;
-            margin-right: 6px;
-        }
-
-        /* Keep the original <select> hidden (js-select shows its own dropdown) */
-        .filter-bar .type-filter-wrap select.js-select {
-            display: none !important;
-        }
-
-        /* Vertically center the text and the arrow */
-        .filter-bar .type-filter-wrap [class*="trigger"],
-        .filter-bar .type-filter-wrap [class*="select"]:not(select),
-        .filter-bar .type-filter-wrap button {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 14px 0 18px;
-            height: 42px;
-        }
-        .filter-bar .type-filter-wrap i,
-        .filter-bar .type-filter-wrap svg,
-        .filter-bar .type-filter-wrap [class*="arrow"],
-        .filter-bar .type-filter-wrap [class*="chevron"] {
-            position: static !important;
-            transform: none !important;
-            margin: 0;
         }
 
         .table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -155,8 +129,9 @@
         </div>
 
         {{-- Filters --}}
-        <form method="GET" action="{{ route('transactions.index') }}" class="filter-bar">
-            <div class="type-filter-wrap">
+        <form method="GET" action="{{ route('transactions.index') }}" class="filter-search-wrap">
+            {{-- One class attribute only (two class attributes = the second is ignored) --}}
+            <div class="filter-bar type-filter-wrap">
                 <select name="type" class="js-select">
                     <option value="">All Types</option>
                     <option value="income"  @selected(request('type') === 'income')>Income (Orders)</option>
